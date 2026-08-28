@@ -1,0 +1,39 @@
+# --- Godot 4 -----------------------------------------------------------------
+# Editor/import cache. Never commit: it is machine-specific and regenerates.
+.godot/
+**/.godot/
+# Imported-asset sidecars are committed on purpose (Godot 4 wants them);
+# the cache above is not. Legacy 3.x dirs, just in case a tool creates them:
+.import/
+# Exported builds and harness output
+build/
+export/
+runs/
+*.tmp
+# Godot log files
+logs/
+*.log
+
+# --- Node / pnpm --------------------------------------------------------------
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+coverage/
+.vitest/
+test-results/
+playwright-report/
+
+# --- Cloudflare / wrangler ----------------------------------------------------
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+backend/worker-configuration.d.ts.bak
+
+# --- OS / editor --------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

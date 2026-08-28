@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  NOT A GAME BUILD. A stand-in for the Godot 4 default HTML shell, used only by
+  tools/ci/test/web-smoke.test.mjs to prove web-smoke.mjs can tell "engine
+  started" from "stuck on the loading overlay". It mimics the two things the
+  smoke test relies on: a <canvas id="canvas"> and a #status overlay that the
+  real shell hides once the engine's main loop runs. ?mode=stuck keeps the
+  overlay visible; ?mode=error throws an uncaught error.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>fake godot shell (smoke-test fixture)</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1a1712; }
+    #canvas { display: block; width: 100%; height: 100%; }
+    #status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #faf7f2; font: 16px monospace; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="status"><div id="status-progress"></div><div id="status-notice">loading…</div></div>
+  <script>
+    const mode = new URLSearchParams(location.search).get('mode') || 'started';
+    const status = document.getElementById('status');
+    setTimeout(() => {
+      if (mode === 'error') throw new Error('fake engine crashed');
+      if (mode === 'started') status.style.visibility = 'hidden';
+      // 'stuck': leave the overlay visible forever
+    }, 200);
+  </script>
+</body>
+</html>

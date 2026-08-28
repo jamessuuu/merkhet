@@ -1,0 +1,91 @@
+name: CI
+
+# Scaffold-era truth (2026-08-28): this repo has no remote yet, so this workflow
+# has never executed on GitHub Actions. docs/DEVIATIONS.md #2 records that; the
+# publish step (James) turns it green on Actions itself before the repo is
+# called done. Locally, `pnpm test` runs the same checks the first three jobs do.
+#
+# Three Godot-project steps (GUT, web export, Playwright smoke) are env-gated
+# by tools/ci/gate.sh: until project.godot exists at the repo root they print
+# "SKIPPED: no project.godot yet — Session 0 pending" and exit 0. They never
+# fake-pass: once the file exists, their real exit code is the verdict.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_RELEASE: "stable"
+  GODOT_HOME: /home/runner/godot
+
+jobs:
+  verify:
+    name: tooling + backend + gated game steps
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Cache Godot ${{ env.GODOT_VERSION }} (headless linux)
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.GODOT_HOME }}
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_RELEASE }}-linux-x86_64-v1
+
+      - name: Install Godot ${{ env.GODOT_VERSION }} (official linux.x86_64 release asset)
+        run: bash tools/ci/install-godot.sh
+
+      - name: Script checks (node --check, JSON, GDScript --check-only, bash -n)
+        run: pnpm run check
+
+      - name: gdharness self-test (real engine runs on the agent-owned fixture)
+        run: pnpm run test:harness
+
+      - name: gdharness fixture run — PASS scenario must pass, FAIL scenario must fail
+        run: bash tools/ci/harness-fixture.sh
+
+      - name: Backend typecheck
+        run: pnpm --filter merkhet-backend typecheck
+
+      - name: Backend tests (Vitest inside workerd, real local D1)
+        run: pnpm run test:backend
+
+      - name: GUT unit tests (env-gated until project.godot + addons/gut exist)
+        run: bash tools/ci/gut.sh
+
+      - name: Web export (env-gated until project.godot + export_presets.cfg exist)
+        run: bash tools/ci/export-web.sh
+
+      - name: Playwright smoke on the web export (env-gated until build/web exists)
+        run: bash tools/ci/web-smoke.sh
+
+      - name: Upload run artifacts (harness results, exports, smoke screenshots)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: merkhet-ci-runs
+          path: |
+            runs/
+            build/web/
+          if-no-files-found: ignore
+          retention-days: 14

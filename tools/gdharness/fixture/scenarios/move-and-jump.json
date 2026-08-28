@@ -1,0 +1,66 @@
+{
+  "name": "fixture-move-and-jump",
+  "description": "Proves gdharness end to end on the agent-owned fixture: scenario-seeded RNG (lucky=617 for seed 42), action injection via hold/tap sugar, raw InputEventKey injection resolved through the InputMap, the measured physics ordering (an input at frame F moves the node from frame F+1), and exact-value checkpoints. Numbers measured 2026-08-28 on Godot 4.7.2.stable (ed1daf0bf), Windows headless; CI re-measures them on Linux.",
+  "scene": "res://main.tscn",
+  "seed": 42,
+  "fixed_fps": 60,
+  "max_frames": 90,
+  "inputs": [
+    { "frame": 1, "hold": "move_right", "frames": 30 },
+    { "frame": 40, "tap": "jump" },
+    { "frame": 60, "hold_key": "Right", "frames": 10 }
+  ],
+  "checkpoints": [
+    {
+      "name": "mounted",
+      "frame": 1,
+      "node": "/root/Main/Mover",
+      "expect": [
+        { "prop": "position:x", "op": "==", "value": 0 },
+        { "prop": "physics_ticks", "op": "==", "value": 1 },
+        { "prop": "lucky", "op": "==", "value": 617 }
+      ],
+      "state": ["position", "lucky"]
+    },
+    {
+      "name": "held_right_30_frames",
+      "frame": 31,
+      "node": "/root/Main/Mover",
+      "expect": [
+        { "prop": "position:x", "op": "approx", "value": 60, "tol": 0.001 },
+        { "prop": "position:y", "op": "==", "value": 0 }
+      ],
+      "state": ["position", "physics_ticks"]
+    },
+    {
+      "name": "released_stays_put_and_jumped_once",
+      "frame": 45,
+      "node": "/root/Main/Mover",
+      "expect": [
+        { "prop": "position:x", "op": "approx", "value": 60, "tol": 0.001 },
+        { "prop": "jumps", "op": "==", "value": 1 }
+      ],
+      "state": ["position", "jumps"]
+    },
+    {
+      "name": "raw_key_moves_too",
+      "frame": 71,
+      "node": "/root/Main/Mover",
+      "expect": [
+        { "prop": "position:x", "op": "approx", "value": 80, "tol": 0.001 }
+      ],
+      "state": ["position"]
+    },
+    {
+      "name": "run_end",
+      "frame": 90,
+      "node": "/root/Main/Mover",
+      "expect": [
+        { "prop": "physics_ticks", "op": "==", "value": 90 },
+        { "prop": "process_frames", "op": "==", "value": 90 },
+        { "prop": "position:x", "op": "between", "value": [79.999, 80.001] }
+      ],
+      "state": ["position", "physics_ticks", "process_frames", "lucky", "jumps"]
+    }
+  ]
+}

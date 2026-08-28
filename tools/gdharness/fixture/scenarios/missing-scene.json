@@ -1,0 +1,12 @@
+{
+  "name": "fixture-missing-scene",
+  "description": "References a scene that does not exist. Exists to prove the harness reports BLOCKED (not PASS, not FAIL) when it cannot produce a trustworthy run.",
+  "scene": "res://does-not-exist.tscn",
+  "seed": 1,
+  "fixed_fps": 60,
+  "max_frames": 10,
+  "inputs": [],
+  "checkpoints": [
+    { "name": "never_reached", "frame": 5, "node": "/root/Main", "expect": [ { "prop": "name", "op": "==", "value": "Main" } ] }
+  ]
+}

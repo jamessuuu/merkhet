@@ -1,0 +1,48 @@
+# merkhet backend — Cloudflare Worker (Hono + D1): daily seed + leaderboard.
+#
+# Agents never deploy this. James runs the deploy steps in backend/README.md
+# once the placeholders below are filled in.
+
+name = "merkhet-api"
+main = "src/index.ts"
+# Must be <= the workerd release date bundled with the pinned wrangler
+# (4.127.0 ships workerd 1.20260826); bump both together.
+compatibility_date = "2026-08-01"
+
+# James: your Cloudflare account ID (dashboard -> Workers & Pages -> overview).
+# Leaving it unset also works: wrangler will ask, or read CLOUDFLARE_ACCOUNT_ID.
+# account_id = "REPLACE_WITH_CLOUDFLARE_ACCOUNT_ID"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "merkhet"
+# James: `wrangler d1 create merkhet` prints the real id; paste it here.
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# Comma-separated exact origins allowed to call the API from a browser, or "*".
+# The itch.io HTML5 embed and the Pages mirror go here once they exist.
+ALLOWED_ORIGINS = "*"
+# Oldest client version whose runs are accepted (semver).
+GAME_VERSION_MIN = "0.1.0"
+# Anti-cheat bounds. These are scaffold defaults; docs/LIMITATIONS.md explains
+# why they cannot be right until James's scoring exists, and how to retune.
+MAX_RUN_MS = "630000"
+MIN_RUN_MS = "1000"
+MAX_SCORE_PER_SECOND = "50"
+OUTLIER_FRACTION = "0.8"
+# Per-minute fixed-window limits on POST /runs.
+RATE_LIMIT_IP_PER_MIN = "30"
+RATE_LIMIT_CLIENT_PER_MIN = "6"
+# Days a past seed stays accepted for submissions (the "previous day retained" rule).
+SEED_GRACE_DAYS = "1"
+
+# Secrets — never in this file. Set with `wrangler secret put <NAME>`:
+#   SEED_SECRET       derives the daily seed (rotate = every future seed changes)
+#   RUN_SIGNING_KEY   HMAC key the client signs run summaries with
+#   IP_HASH_SALT      salts the IP hash stored with each run
+# For local dev, copy .dev.vars.example to .dev.vars.

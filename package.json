@@ -1,0 +1,28 @@
+{
+  "name": "merkhet",
+  "version": "0.0.0",
+  "private": true,
+  "description": "merkhet — a seeded single-screen wave-survivor with a daily-seed leaderboard. Agents own the tooling in this repo; James owns the game.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node tools/ci/check-scripts.mjs",
+    "test": "pnpm run check && pnpm run test:harness && pnpm run test:smoke-tool && pnpm run test:backend",
+    "test:harness": "node --test tools/gdharness/test/harness.test.mjs",
+    "test:backend": "pnpm --filter merkhet-backend test",
+    "harness": "node tools/gdharness/run.mjs",
+    "harness:fixture": "node tools/gdharness/run.mjs --project tools/gdharness/fixture --scenario tools/gdharness/fixture/scenarios/move-and-jump.json --out runs/fixture",
+    "harness:fixture:fail": "node tools/gdharness/run.mjs --project tools/gdharness/fixture --scenario tools/gdharness/fixture/scenarios/must-fail.json --out runs/fixture-fail",
+    "ci:gut": "bash tools/ci/gut.sh",
+    "ci:export-web": "bash tools/ci/export-web.sh",
+    "ci:web-smoke": "bash tools/ci/web-smoke.sh",
+    "postinstall": "node tools/ci/write-gdignore.mjs",
+    "test:smoke-tool": "node --test tools/ci/test/web-smoke.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

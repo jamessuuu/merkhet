@@ -1,0 +1,39 @@
+{
+  "name": "fixture-must-fail",
+  "description": "Deliberately wrong expectations against the same fixture. Exists to prove the harness can FAIL: the run completes, every checkpoint is reached, and two of three checkpoints report actual-vs-expected mismatches. If this scenario ever PASSES, the harness is lying.",
+  "scene": "res://main.tscn",
+  "seed": 42,
+  "fixed_fps": 60,
+  "max_frames": 60,
+  "inputs": [
+    { "frame": 1, "hold": "move_right", "frames": 30 }
+  ],
+  "checkpoints": [
+    {
+      "name": "this_one_passes",
+      "frame": 1,
+      "node": "/root/Main/Mover",
+      "expect": [
+        { "prop": "physics_ticks", "op": "==", "value": 1 }
+      ]
+    },
+    {
+      "name": "impossible_distance",
+      "frame": 31,
+      "node": "/root/Main/Mover",
+      "expect": [
+        { "prop": "position:x", "op": ">", "value": 1000 }
+      ],
+      "state": ["position"]
+    },
+    {
+      "name": "jumps_never_happened",
+      "frame": 60,
+      "node": "/root/Main/Mover",
+      "expect": [
+        { "prop": "jumps", "op": "==", "value": 5 }
+      ],
+      "state": ["jumps"]
+    }
+  ]
+}

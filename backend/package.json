@@ -1,0 +1,28 @@
+{
+  "name": "merkhet-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "merkhet daily-seed + leaderboard API on Cloudflare Workers (Hono + D1).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "migrate:local": "wrangler d1 migrations apply merkhet --local",
+    "migrate:remote": "wrangler d1 migrations apply merkhet --remote",
+    "types": "wrangler types"
+  },
+  "dependencies": {
+    "hono": "4.13.5",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "0.22.0",
+    "@cloudflare/workers-types": "5.20260828.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11",
+    "wrangler": "4.127.0"
+  }
+}

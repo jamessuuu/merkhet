@@ -1,0 +1,12 @@
+{
+  "name": "fixture-hang",
+  "description": "Mounts a scene whose _ready() never returns. Exists to prove the CLI's wall-clock bound kills a soft-locked engine and reports BLOCKED with timed_out=true. Run it with a short --timeout-ms.",
+  "scene": "res://hang.tscn",
+  "seed": 7,
+  "fixed_fps": 60,
+  "max_frames": 10,
+  "inputs": [],
+  "checkpoints": [
+    { "name": "unreachable", "frame": 10, "node": "/root/Hang", "expect": [ { "prop": "name", "op": "==", "value": "Hang" } ] }
+  ]
+}

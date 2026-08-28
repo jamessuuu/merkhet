@@ -1,0 +1,5 @@
+# Copy to backend/.dev.vars for `wrangler dev`. Never commit .dev.vars.
+# Generate real values with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+SEED_SECRET=replace-me-with-32-random-bytes-hex
+RUN_SIGNING_KEY=replace-me-with-32-random-bytes-hex
+IP_HASH_SALT=replace-me-with-32-random-bytes-hex
