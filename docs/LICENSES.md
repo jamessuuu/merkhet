@@ -28,10 +28,11 @@ before release.
 | 10 | vitest 4.1.11 | dev dependency | vitest-dev | MIT | `node_modules/vitest/LICENSE.md` | No | tooling | |
 | 11 | Playwright 1.62.1 | root dev dependency | Microsoft | Apache-2.0 | `node_modules/playwright/LICENSE` | No | tooling | Smoke tests only. |
 | 12 | TypeScript 5.9.3 | dev dependency | Microsoft | Apache-2.0 | `node_modules/typescript/LICENSE.txt` | No | tooling | |
-| 13 | Game art (character, enemies, arena) | — | — | — | — | to be declared per asset | pending | None exists. Every asset row must state whether it was AI-generated; the itch page repeats the answer. |
-| 14 | Audio (SFX, music) | — | — | — | — | to be declared per asset | pending | Composed music is cut from scope; SFX rows come with the assets. |
-| 15 | Fonts | — | — | — | — | — | pending | Godot's default theme font (Noto Sans, OFL) ships unless replaced; add the row when the UI theme is chosen. |
-| 16 | Brand assets (glyph, favicon, OG, capsule) | `public/brand/` (week 8) | James Lorenz Santos | **All rights reserved** — not covered by the MIT grant | `LICENSE` carve-out | to be declared | pending | Per BRAND-KIT.md: brand assets are carved out of the code licence. |
+| 13 | @types/node 22.18.10 | `backend/` dev dependency | DefinitelyTyped | MIT | `node_modules/@types/node/LICENSE` | No | tooling | Added this session to fix `pnpm --filter merkhet-backend typecheck` (vitest.config.ts uses `node:url`); pinned to the Node 22 major to match `engines.node` in the root `package.json`. |
+| 14 | Game art (character, enemies, arena) | — | — | — | — | to be declared per asset | pending | None exists. Every asset row must state whether it was AI-generated; the itch page repeats the answer. |
+| 15 | Audio (SFX, music) | — | — | — | — | to be declared per asset | pending | Composed music is cut from scope; SFX rows come with the assets. |
+| 16 | Fonts | — | — | — | — | — | pending | Godot's default theme font (Noto Sans, OFL) ships unless replaced; add the row when the UI theme is chosen. |
+| 17 | Brand assets (glyph, favicon, OG, capsule) | `public/brand/` (week 8) | James Lorenz Santos | **All rights reserved** — not covered by the MIT grant | `LICENSE` carve-out | to be declared | pending | Per BRAND-KIT.md: brand assets are carved out of the code licence. |
 
 ## How to reproduce the dependency rows
 

@@ -145,14 +145,18 @@ describe('POST /runs', () => {
   });
 
   it('enforces the score ceiling and duration bounds (422) and flags outliers off the board', async () => {
+    // Each submission below gets its own client_id: this test exercises bounds
+    // checking, not rate limiting, and the client limit in tests (3/min, see
+    // vitest.config.ts) would otherwise trip on the 4th of these 5 calls before
+    // the bounds check is ever reached (rate limit is checked first in app.ts).
     const run = await validRun();
-    const impossible = await submit({ ...run, score: 30_001 });
+    const impossible = await submit({ ...run, client_id: fresh('client'), score: 30_001 });
     expect(impossible.status).toBe(422);
     expect(impossible.json).toMatchObject({ error: 'score_implausible', max_plausible_score: 30_000 });
-    expect((await submit({ ...run, duration_ms: 631_000 })).json.error).toBe('duration_too_long');
-    expect((await submit({ ...run, duration_ms: 999 })).json.error).toBe('duration_too_short');
-    expect((await submit({ ...run, version: '0.0.1' })).json.error).toBe('version_unsupported');
-    const outlier = await submit({ ...run, score: 29_000 });
+    expect((await submit({ ...run, client_id: fresh('client'), duration_ms: 631_000 })).json.error).toBe('duration_too_long');
+    expect((await submit({ ...run, client_id: fresh('client'), duration_ms: 999 })).json.error).toBe('duration_too_short');
+    expect((await submit({ ...run, client_id: fresh('client'), version: '0.0.1' })).json.error).toBe('version_unsupported');
+    const outlier = await submit({ ...run, client_id: fresh('client'), score: 29_000 });
     expect(outlier.status).toBe(201);
     expect(outlier.json.run).toMatchObject({ flagged: true, flag_reason: 'score_outlier' });
     expect((await get(`/board/${run.seed}`)).json.entries).toHaveLength(0);
