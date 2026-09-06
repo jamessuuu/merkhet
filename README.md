@@ -92,3 +92,14 @@ Part of the [Agent James](https://agentjames.vercel.app) portfolio — built wit
 ecosystem that owns the tooling and never the game. Full brand assets (glyph, favicon, OG
 image) are a week-8 deliverable, once the game has something to show; see
 `docs/DEVIATIONS.md` #8.
+
+---
+
+<!-- attribution-kit v1 -->
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/agentjames-mark-inv.svg">
+    <img src="docs/brand/agentjames-mark.svg" alt="Agent James" width="24" height="24">
+  </picture>
+  Built by <a href="https://agentjames.vercel.app">James Lorenz Santos</a> · <a href="https://www.linkedin.com/in/james-lorenz-santos-720776251/">LinkedIn</a>
+</p>
